@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  HOW TO PUT THIS IN YOUR OWN WORDS
+  Search this file for "EDIT:" — every block of wording you can change is marked.
+  Only change the words between the tags (the plain sentences). Leave the <tags>,
+  ids and anything inside <script> alone so the live lab keeps working.
+  Math like \(J_w\) renders as an equation; keep the \( \) around it.
+  Open the file in any browser to see your changes.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The canary goes first</title>
+<meta name="claude:search" content="An interactive three-section site that explains an economics course model of how cheaper AI affects junior and senior employment at a profit-maximizing firm. Visitors drag a slider for the price of AI and watch junior workers get replaced by AI, senior hiring rise, and the entry-work and senior-work market graphs shift. It has a canary-yellow and coal-mine look, a question section, a live lab, a results paragraph and works cited. Similar to an interactive explainer or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--yel:#f6cf3a;--coal:#1c1a17;--coal2:#2a2723;--red:#dc4a2c;--paper:light-dark(#faf8f1,#14120f);--ink:light-dark(#1c1a17,#f0ebdf);--mute:light-dark(#5d584f,#a8a296);--line:light-dark(#e2ddd0,#2e2b26);--card:light-dark(#fff,#1d1b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:900;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lede{max-width:66ch;font-size:17px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--coal);color:#f0ebdf}
+nav .wrap{display:flex;gap:6px;align-items:center;white-space:nowrap}
+nav b{font-family:Archivo;font-weight:900;color:var(--yel);margin-right:12px}
+nav a{color:#d9d3c5;text-decoration:none;padding:14px 10px;font-size:14px;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--yel)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap scroll"><b>Econ 4010</b><a href="#question">Question</a><a href="#lab">Live lab</a><a href="#results">Results</a><a href="#cited">Works Cited</a></div></nav>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.big{font-family:Archivo;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2}
+.big mark{background:var(--yel);color:var(--coal);padding:0 .15em}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.q{grid-template-columns:1fr;gap:24px}}
+</style>
+<!-- EDIT: the question section (title, short intro, and the big question) -->
+<section id="question"><div class="wrap q">
+ <div><p class="small">Yossef Atzmon · Econ 4010A · Professor Ghosh · Fall 2026</p><h2>The question</h2><p class="lede">Inspired by Stanford's <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/">“Canaries in the Coal Mine”</a> paper, which found early job losses concentrated among young, entry-level workers in AI-exposed jobs.</p></div>
+ <p class="big">When AI can do entry-level work better than entry-level workers, what happens to <mark>junior</mark> employment compared to <mark>senior</mark> employment?</p>
+</div></section>
+
+<style>
+#lab{background:var(--coal);color:#f0ebdf}
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:28px}
+.ctl{background:var(--coal2);border-radius:14px;padding:22px;align-self:start}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:18px}
+.ctl label:first-of-type{margin-top:0}
+.ctl output{font-family:Archivo;color:var(--yel)}
+input[type=range]{width:100%;height:44px;accent-color:#f6cf3a;margin:0}
+input[type=range]:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.mainr label{font-size:16px}
+.mainr output{font-size:22px}
+.verdict{margin-top:18px;padding:14px;border-radius:10px;font-weight:600;font-size:15px;transition:background .3s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns button{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #4a453d;background:transparent;color:#f0ebdf;cursor:pointer}
+.btns button:hover,.btns button:focus-visible{border-color:var(--yel);color:var(--yel)}
+.floor{background:#141210;border-radius:14px;padding:20px}
+.floor h3{font-size:15px;font-family:Inter;font-weight:600;color:#b8b1a2;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin-bottom:16px}
+.row svg{width:26px;height:30px;transition:opacity .4s,transform .4s}
+.row svg.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.nums div{background:var(--coal2);border-radius:10px;padding:12px}
+.nums strong{display:block;font-family:Archivo;font-size:clamp(20px,2.4vw,28px);line-height:1.1}
+.nums span{font-size:12.5px;color:#b8b1a2}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.chart{background:#141210;border-radius:14px;padding:16px}
+.chart h3{font-size:15px;font-family:Inter;font-weight:600;color:#e8e2d4}
+.chart p{font-size:13px;color:#b8b1a2;margin:4px 0 8px}
+.chart svg{width:100%;height:240px;display:block}
+.wide{grid-column:1/-1}
+.wide svg{height:260px}
+.lab .small{color:#a8a296}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+@media(max-width:640px){.charts{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<!-- EDIT: lab title, intro sentence, chart titles and chart captions. The numbers and the red verdict box update by themselves. -->
+<section id="lab"><div class="wrap">
+ <h2>Live lab: make AI cheaper</h2>
+ <p class="lede">Drag the price of AI. Above the junior wage nothing happens. The moment it drops below, every junior is replaced, and the firm starts hiring more seniors.</p>
+ <div class="lab">
+  <div class="ctl">
+   <div class="mainr"><label for="r">AI price r <output id="ro"></output></label><input type="range" id="r" min="0.2" max="1.8" step="0.01" value="1.4"></div>
+   <label for="jw">Junior wage Jw <output id="jwo"></output></label><input type="range" id="jw" min="0.5" max="1.5" step="0.01" value="1">
+   <label for="sw">Senior wage Sw <output id="swo"></output></label><input type="range" id="sw" min="1" max="4" step="0.05" value="2">
+   <label for="al">Senior share α <output id="alo"></output></label><input type="range" id="al" min="0.1" max="0.5" step="0.01" value="0.3">
+   <label for="be">Entry share β <output id="beo"></output></label><input type="range" id="be" min="0.1" max="0.6" step="0.01" value="0.4">
+   <div class="verdict" id="verdict"></div>
+   <div class="btns"><button id="play" type="button">▶ Play: AI gets cheaper</button><button id="reset" type="button">Reset</button></div>
+   <p class="small">Sample parameter values. Employment numbers are an index: 100 = what the firm does before AI is cheaper than a junior (c = Jw).</p>
+  </div>
+  <div>
+   <div class="floor">
+    <h3>Senior workers</h3><div class="row" id="srow"></div>
+    <h3>Entry-level work: <span id="who"></span></h3><div class="row" id="trow"></div>
+    <div class="nums">
+     <div><strong id="n-j"></strong><span>Junior jobs (J)</span></div>
+     <div><strong id="n-a"></strong><span>AI work (A)</span></div>
+     <div><strong id="n-s"></strong><span>Senior jobs (S*)</span></div>
+     <div><strong id="n-t"></strong><span>Entry work (T*)</span></div>
+     <div><strong id="n-y"></strong><span>Output & profit</span></div>
+    </div>
+   </div>
+   <div class="charts">
+    <div class="chart"><h3>Entry work market</h3><p>Demand \(\beta S^\alpha T^{\beta-1}=c\). The price line falls from \(J_w\) to \(r\).</p><svg id="c1" role="img" aria-label="Entry work market graph"></svg></div>
+    <div class="chart"><h3>Senior work market</h3><p>Demand \(\alpha S^{\alpha-1}T^\beta=S_w\) shifts right as T grows.</p><svg id="c2" role="img" aria-label="Senior work market graph"></svg></div>
+    <div class="chart wide"><h3>The kink: employment as AI's price changes</h3><p>Flat while AI costs more than a junior. Below \(J_w\): juniors fall to zero, seniors and entry work climb.</p><svg id="c3" role="img" aria-label="Employment index against AI price"></svg></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.rc .n{font-family:Archivo;font-weight:900;font-size:44px;line-height:1;color:var(--red)}
+.rc p{margin:10px 0 0}
+.share{display:flex;height:40px;border-radius:8px;overflow:hidden;margin-top:14px;font-size:13px;font-weight:600}
+.share div{display:grid;place-items:center;transition:width .4s,background .4s;color:var(--coal);white-space:nowrap;overflow:hidden}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<style>
+.para{max-width:72ch;font-size:17.5px;line-height:1.7;margin-top:24px}
+.para p{margin:0 0 1em}
+#cited{background:var(--coal);color:#f0ebdf}
+#cited h2{font-size:28px}
+.wc p{padding-left:2.5em;text-indent:-2.5em;margin:0 0 14px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.ai{margin-top:28px;padding-top:18px;border-top:1px solid #3a352e;font-size:14px;color:#cfc8b8;max-width:72ch}
+</style>
+<section id="results"><div class="wrap">
+ <h2>Results</h2>
+ <div class="para">
+  <p>AI is replacing humans. According to Pew Research Center 71% of Americans think AI’s impact on jobs would result in a shortage. People tend to focus their attention towards white collar jobs, while this problem spans to a diverse pool of fields. Even AI poses a threat to the music industry. “In just the past few months, at least six AI or AI-assisted artists have debuted on various Billboard rankings.” according to billboard. Stanford Digital Economy lab decided to investigate the issue and found rather a divergence in labor demand for young workers. Ultimately, this finding was formulated using concepts from Cal Poly&#x27;s Mathematical Economics course, taught by Professor Ani Ghosh.</p>
+  <p>In this environment there are two types of work. Young, less experienced workers are considered junior workers, while more experienced workers are considered senior workers. Without any externalities in the job market, in a long run period, demand for labor should stay at an equilibrium in accordance with labor supply. To be consistent with the lab&#x27;s findings, AI is a perfect substitute for junior workers. The lab stated that software developers are one of the most exposed occupations, which saw a large decline for their entry level work from 2022-2025. Entrepreneur even wrote that Taco Bell is expanding its “AI drive-thru” to 890 restaurants across 38 states. In this model, the firm uses AI or junior work based on their costs. If AI costs more than the firm will use Junior work, vice versa. This model gives AI a per unit-cost as many small businesses don&#x27;t usually have data centers, rather they use token based LLMs.</p>
+  <p>Though specifically, once AI or junior work gets cheaper than the other, every time it decreases in cost, the firm hires more senior work because they are complements. The elasticity that shows how much more senior work is determined by how important entry level work is to output divided by the share of output left as profit. With more entry work, the senior workers produce more output and have increased productivity. Though the benefit of an additional unit of entry work creates diminishing returns.</p>
+  <p>Solving the model matched the Stanford paper. More experienced workers would have stable or rising employment with less junior jobs in the market. However the model has a limitation. Once AI costs have reached below a junior workers wage, the firm replaces junior work with AI. This can occur in cases like a data lab, where it would use AI for data entry instead of a data entry specialist. AI and junior work tend to work as substitutes at a gradual rate than all at once. In reality, Stanford found that AI replaces some entry-level jobs, instead of a complete wipeout.</p>
+ </div>
+</div></section>
+
+<section id="cited"><div class="wrap">
+ <h2>Works Cited</h2>
+ <div class="wc">
+  <p>Brynjolfsson, Erik, et al. "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence." <i>Stanford Digital Economy Lab</i>, 12 Aug. 2026, digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/.</p>
+  <p>"How Many AI Artists Have Debuted on Billboard's Charts?" <i>Billboard</i>, 2025, www.billboard.com/lists/ai-artists-on-billboard-charts/.</p>
+  <p>Silver, Laura, et al. "Globally, More People Expect AI to Cause Job Loss Than Growth." <i>Pew Research Center</i>, 17 Sept. 2026, www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/.</p>
+  <p>Small, Jonathan. "Taco Bell Is Replacing Drive-Thru Workers With AI. Why Are Employees Happy About It?" <i>Entrepreneur</i>, 9 July 2026, www.entrepreneur.com/buying-a-franchise/taco-bell-is-replacing-drive-thru-workers-with-ai.</p>
+ </div>
+  <p class="ai">The UX/UI was generated from AI.</p>
+ <p class="ai">The interactive visualization was generated with AI. The written summary is my work.</p>
+</div></section>
+<footer style="background:var(--yel);color:var(--coal);padding:24px 0;font-size:14px;font-weight:500"><div class="wrap">Yossef Atzmon · Econ 4010A Mathematical Economics · Professor Ghosh · Cal Poly SLO · Fall 2026</div></footer>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-j" viewBox="0 0 26 30"><circle cx="13" cy="9" r="5" fill="#f0ebdf"/><path d="M7 7Q13 0 19 7Z" fill="#f6cf3a"/><path d="M4 30Q4 16 13 16Q22 16 22 30Z" fill="#f0ebdf"/></symbol>
+ <symbol id="i-s" viewBox="0 0 26 30"><circle cx="13" cy="9" r="5" fill="#f0ebdf"/><path d="M4 30Q4 16 13 16Q22 16 22 30Z" fill="#cfc8b8"/><path d="M12 17h2l1 8-2 3-2-3Z" fill="#dc4a2c"/></symbol>
+ <symbol id="i-a" viewBox="0 0 26 30"><rect x="4" y="7" width="18" height="18" rx="3" fill="#2a2723" stroke="#f6cf3a" stroke-width="2"/><rect x="9" y="12" width="8" height="8" rx="1" fill="#f6cf3a"/></symbol>
+</defs></svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const P={r:1.4,jw:1,sw:2,al:.3,be:.4};
+const solve=(c,p)=>{const E=1/(1-p.al-p.be);const S=Math.pow(Math.pow(p.al/p.sw,1-p.be)*Math.pow(p.be/c,p.be),E);const T=Math.pow(Math.pow(p.al/p.sw,p.al)*Math.pow(p.be/c,1-p.al),E);const Y=Math.pow(S,p.al)*Math.pow(T,p.be);return{S,T,Y}};
+const read=()=>{for(const k in P)P[k]=+$(k).value};
+const f2=x=>x.toFixed(2);
+let lastT=-1,lastS=-1,lastMode='';
+
+function icons(el,n,sym,mode,prev){
+ const cur=el.children.length;
+ if(mode!==undefined&&el.dataset.mode!==mode){el.innerHTML='';el.dataset.mode=mode}
+ const have=el.children.length;
+ if(n>have){let h='';for(let i=have;i<n;i++)h+=`<svg class="pop"><use href="#${sym}"/></svg>`;el.insertAdjacentHTML('beforeend',h)}
+ else while(el.children.length>n)el.lastChild.remove();
+}
+
+function svgEl(svg){const w=svg.clientWidth||400,h=svg.clientHeight||240;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);return{w,h}}
+function axes(w,h,m,xl,yl){return `<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" stroke="#5d584f"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" stroke="#5d584f"/><text x="${w-m.r}" y="${h-m.b-8}" text-anchor="end" fill="#b8b1a2" font-size="13">${xl}</text><text x="${m.l-8}" y="${m.t+4}" text-anchor="end" fill="#b8b1a2" font-size="13">${yl}</text>`}
+const path=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+
+function draw(){
+ read();
+ const c=Math.min(P.jw,P.r), base=solve(P.jw,P), now=solve(c,P);
+ const Si=100*now.S/base.S, Ti=100*now.T/base.T, Yi=100*now.Y/base.Y;
+ const mode=P.r<P.jw?'ai':P.r>P.jw?'jr':'eq';
+ const J=mode==='ai'?0:mode==='jr'?Ti:Ti/2, A=Ti-J;
+ $('ro').textContent=f2(P.r);$('jwo').textContent=f2(P.jw);$('swo').textContent=f2(P.sw);$('alo').textContent=f2(P.al);$('beo').textContent=f2(P.be);
+ const ok=P.al+P.be<.95;
+ const v=$('verdict');
+ if(mode==='ai'){v.style.background='#dc4a2c';v.style.color='#fff';v.textContent=`r < Jw: AI is cheaper. Every junior is replaced. Seniors are up ${Math.round(Si-100)}%.`}
+ else if(mode==='jr'){v.style.background='#3a352e';v.style.color='#f0ebdf';v.textContent='Jw < r: juniors are cheaper. The firm ignores AI.'}
+ else{v.style.background='#f6cf3a';v.style.color='#1c1a17';v.textContent='Jw = r: the firm is indifferent between juniors and AI.'}
+ $('who').textContent=mode==='ai'?'all AI':mode==='jr'?'all juniors':'a mix';
+ icons($('srow'),Math.min(60,Math.round(8*Si/100)),'i-s');
+ const nT=Math.min(90,Math.round(16*Ti/100)),nJ=mode==='eq'?Math.round(nT/2):(mode==='jr'?nT:0);
+ const tr=$('trow');tr.innerHTML=Array.from({length:nT},(_,i)=>`<svg${(mode!==lastMode||i>=lastT)?' class="pop"':''}><use href="#${i<nJ?'i-j':'i-a'}"/></svg>`).join('');
+ lastT=nT;lastMode=mode;
+ const fmt=x=>x>=1000?Math.round(x).toLocaleString():Math.round(x);
+ $('n-j').textContent=fmt(J);$('n-a').textContent=fmt(A);$('n-s').textContent=fmt(Si);$('n-t').textContent=fmt(Ti);$('n-y').textContent=fmt(Yi);
+ $('n-j').style.color=J===0?'#dc4a2c':'';$('n-s').style.color=Si>100.5?'#f6cf3a':'';
+ if($('sh-s')){
+ const pS=P.al*100,pT=P.be*100,pP=100-pS-pT;
+ $('sh-s').style.width=pS+'%';$('sh-s').textContent='Seniors α='+f2(P.al);
+ $('sh-t').style.width=pT+'%';$('sh-t').style.background=mode==='ai'?'#f6cf3a':'#dc4a2c';$('sh-t').style.color=mode==='ai'?'#1c1a17':'#fff';$('sh-t').textContent=(mode==='ai'?'AI':mode==='jr'?'Juniors':'Mix')+' β='+f2(P.be);
+ $('sh-p').style.width=pP+'%';$('sh-p').textContent=pP>12?'Profit':'';}
+ const eS=P.be/(1-P.al-P.be);
+
+ chart1(c,Ti);chart2(Si,Ti);chart3();
+}
+
+function chart1(c,Ti){
+ const svg=$('c1'),{w,h}=svgEl(svg),m={l:44,r:14,t:14,b:30};
+ const ex=(1-P.al)/(1-P.al-P.be);
+ const Tof=cc=>100*Math.pow(cc/P.jw,-ex);
+ const cmax=P.jw*1.8,cmin=P.jw*0.2, Tmax=Math.max(Tof(Math.max(cmin,Math.min(P.r,P.jw)))*1.25,250);
+ const X=t=>m.l+(w-m.l-m.r)*Math.min(t,Tmax)/Tmax, Y=cc=>h-m.b-(h-m.t-m.b)*cc/cmax;
+ const pts=[];for(let i=0;i<=80;i++){const cc=cmin+(cmax-cmin)*i/80;const t=Tof(cc);if(t<=Tmax*1.01)pts.push([X(t),Y(cc)])}
+ let s=axes(w,h,m,'T (entry work)','c');
+ s+=`<path d="${path(pts)}" fill="none" stroke="#7fb3d5" stroke-width="2.5"/>`;
+ s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(P.jw)}" y2="${Y(P.jw)}" stroke="#dc4a2c" stroke-width="2"/><text x="${w-m.r}" y="${Y(P.jw)-6}" text-anchor="end" fill="#dc4a2c" font-size="13">c = Jw</text>`;
+ s+=`<line x1="${X(100)}" x2="${X(100)}" y1="${Y(P.jw)}" y2="${h-m.b}" stroke="#dc4a2c" stroke-dasharray="4 4"/><circle cx="${X(100)}" cy="${Y(P.jw)}" r="5" fill="#dc4a2c"/><text x="${X(100)}" y="${h-m.b+16}" text-anchor="middle" fill="#dc4a2c" font-size="12">T₀</text>`;
+ if(P.r<P.jw){s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(P.r)}" y2="${Y(P.r)}" stroke="#f6cf3a" stroke-width="2"/><text x="${w-m.r}" y="${Y(P.r)-6}" text-anchor="end" fill="#f6cf3a" font-size="13">c = r</text><line x1="${X(Ti)}" x2="${X(Ti)}" y1="${Y(P.r)}" y2="${h-m.b}" stroke="#f6cf3a" stroke-dasharray="4 4"/><circle cx="${X(Ti)}" cy="${Y(P.r)}" r="6" fill="#f6cf3a"/><text x="${X(Ti)}" y="${h-m.b+16}" text-anchor="middle" fill="#f6cf3a" font-size="12">T₁</text>`;
+  s+=`<path d="M${m.l+16} ${Y(P.jw)+6} V${Y(P.r)-6}" stroke="#f6cf3a" stroke-width="2" marker-end="url(#ar)"/><text x="${m.l+22}" y="${(Y(P.jw)+Y(P.r))/2+4}" fill="#f6cf3a" font-size="12">r↓</text>`}
+ svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f6cf3a"/></marker></defs>`+s;
+}
+
+function chart2(Si,Ti){
+ const svg=$('c2'),{w,h}=svgEl(svg),m={l:44,r:14,t:14,b:30};
+ const Smax=Math.max(Si*1.4,180), ymax=2.6;
+ const X=v=>m.l+(w-m.l-m.r)*v/Smax, Y=v=>h-m.b-(h-m.t-m.b)*Math.min(v,ymax)/ymax;
+ const dem=(t)=>{const pts=[];for(let i=1;i<=80;i++){const s=Smax*i/80;const y=Math.pow(s/100,P.al-1)*Math.pow(t/100,P.be);if(y<=ymax)pts.push([X(s),Y(y)])}return pts};
+ let s=axes(w,h,m,'S (seniors)','Sw');
+ s+=`<path d="${path(dem(100))}" fill="none" stroke="#7fb3d5" stroke-width="2" ${Ti>100.5?'stroke-dasharray="5 5" opacity=".55"':''}/>`;
+ if(Ti>100.5)s+=`<path d="${path(dem(Ti))}" fill="none" stroke="#7fb3d5" stroke-width="2.5"/>`;
+ s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(1)}" y2="${Y(1)}" stroke="#f0ebdf" stroke-width="2"/><text x="${w-m.r}" y="${Y(1)-6}" text-anchor="end" fill="#f0ebdf" font-size="13">Sw</text>`;
+ s+=`<line x1="${X(100)}" x2="${X(100)}" y1="${Y(1)}" y2="${h-m.b}" stroke="#cfc8b8" stroke-dasharray="4 4"/><circle cx="${X(100)}" cy="${Y(1)}" r="5" fill="#cfc8b8"/><text x="${X(100)}" y="${h-m.b+16}" text-anchor="middle" fill="#cfc8b8" font-size="12">S₀</text>`;
+ if(Ti>100.5)s+=`<line x1="${X(Si)}" x2="${X(Si)}" y1="${Y(1)}" y2="${h-m.b}" stroke="#f6cf3a" stroke-dasharray="4 4"/><circle cx="${X(Si)}" cy="${Y(1)}" r="6" fill="#f6cf3a"/><text x="${X(Si)}" y="${h-m.b+16}" text-anchor="middle" fill="#f6cf3a" font-size="12">S₁</text><text x="${X(Si)+8}" y="${Y(1)-24}" fill="#7fb3d5" font-size="12">T = T₁</text>`;
+ svg.innerHTML=s;
+}
+
+function chart3(){
+ const svg=$('c3'),{w,h}=svgEl(svg),m={l:48,r:16,t:16,b:34};
+ const rmin=.45*P.jw,rmax=1.8,base=solve(P.jw,P);
+ const vals=[];for(let i=0;i<=160;i++){const r=rmin+(rmax-rmin)*i/160,c=Math.min(r,P.jw),n=solve(c,P);vals.push({r,S:100*n.S/base.S,T:100*n.T/base.T,J:r<P.jw?0:100})}
+ const ymax=Math.max(...vals.map(v=>v.T))*1.08;
+ const X=r=>m.l+(w-m.l-m.r)*(r-rmin)/(rmax-rmin), Y=v=>h-m.b-(h-m.t-m.b)*Math.min(v,ymax)/ymax;
+ let s=axes(w,h,m,'AI price r','index');
+ (ymax>900?[0,250,500,750,1000,1250,1500]:[0,100,200,300,400,500,600,700,800]).filter(v=>v<=ymax).forEach(v=>s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a2723"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" fill="#8a8476" font-size="11">${v}</text>`);
+ s+=`<line x1="${X(P.jw)}" x2="${X(P.jw)}" y1="${m.t}" y2="${h-m.b}" stroke="#dc4a2c" stroke-dasharray="3 5"/><text x="${X(P.jw)+6}" y="${m.t+12}" fill="#dc4a2c" font-size="12">r = Jw</text>`;
+ const line=(k,col,wd)=>`<path d="${path(vals.map(v=>[X(v.r),Y(v[k])]))}" fill="none" stroke="${col}" stroke-width="${wd}"/>`;
+ s+=line('T','#7fb3d5',2)+line('J','#dc4a2c',3)+line('S','#f6cf3a',3);
+ const lab=(k,col,txt)=>{const v=vals.find(v=>v.r>=rmin+.04);return ''};
+ const lt=vals[2];s+=`<text x="${X(lt.r)+14}" y="${Y(lt.S)+22}" fill="#f6cf3a" font-size="12">Seniors S*</text><text x="${X(1.55)}" y="${Y(100)+18}" fill="#dc4a2c" font-size="12">Juniors J</text><text x="${X(lt.r)+4}" y="${Y(lt.T)+4}" dx="40" fill="#7fb3d5" font-size="12">Entry work T*</text>`;
+ const cur=vals.reduce((a,b)=>Math.abs(b.r-P.r)<Math.abs(a.r-P.r)?b:a);if(P.r<rmin)return svg.innerHTML=s;
+ s+=`<line x1="${X(P.r)}" x2="${X(P.r)}" y1="${m.t}" y2="${h-m.b}" stroke="#f0ebdf" stroke-width="1.5"/><circle cx="${X(P.r)}" cy="${Y(cur.S)}" r="6" fill="#f6cf3a" stroke="#1c1a17" stroke-width="2"/><text x="${X(P.r)}" y="${h-m.b+20}" text-anchor="middle" fill="#f0ebdf" font-size="12">r = ${f2(P.r)}</text>`;
+ svg.innerHTML=s;
+}
+
+['r','jw','sw','al','be'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='al'||k==='be'){const a=+$('al').value,b=+$('be').value;if(a+b>.9){if(k==='al')$('be').value=(.9-a).toFixed(2);else $('al').value=(.9-b).toFixed(2)}}draw()}));
+let timer=null;
+$('play').addEventListener('click',()=>{clearInterval(timer);$('r').value=1.6;timer=setInterval(()=>{const v=+$('r').value-.012;if(v<=.45){clearInterval(timer);return}$('r').value=v.toFixed(3);draw()},40)});
+$('reset').addEventListener('click',()=>{clearInterval(timer);Object.assign(P,{r:1.4,jw:1,sw:2,al:.3,be:.4});for(const k in P)$(k).value=P[k];draw()});
+draw();
+const ro=new ResizeObserver(()=>{chart1(Math.min(P.jw,P.r),100*solve(Math.min(P.jw,P.r),P).T/solve(P.jw,P).T);const c=Math.min(P.jw,P.r),b=solve(P.jw,P),n=solve(c,P);chart2(100*n.S/b.S,100*n.T/b.T);chart3()});
+['c1','c2','c3'].forEach(i=>ro.observe($(i)));
+const math=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+if(document.readyState==='complete')math();else addEventListener('load',math);
+}
+</script>
+</body>
+</html>
